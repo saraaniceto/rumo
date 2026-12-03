@@ -1,6 +1,6 @@
 <div align="center">
 
-# Rumo
+# [Rumo](https://rumo-seven.vercel.app/)
 
 ### *Dê rumo ao que precisa ser feito, no seu tempo.*
 
@@ -8,9 +8,6 @@ Uma aplicação web desenvolvida para transformar a forma como você organiza e 
 
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react&logoColor=black&style=for-the-badge)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.1-646CFF?logo=vite&logoColor=white&style=for-the-badge)](https://vitejs.dev/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black&style=for-the-badge)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
-[![CSS3](https://img.shields.io/badge/CSS3-Custom_Properties-1572B6?logo=css3&logoColor=white&style=for-the-badge)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
-[![License: MIT](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)](LICENSE)
 
 <br />
 
@@ -34,6 +31,8 @@ Uma aplicação web desenvolvida para transformar a forma como você organiza e 
 Muitas ferramentas de produtividade tradicionais acabam virando depósitos infinitos de pendências: listas desordenadas que geram sobrecarga mental, paralisia por análise e a constante sensação de estar correndo sem sair do lugar.
 
 O **Rumo** nasceu a partir da necessidade real de **sair do planejamento e realmente executar**. Em vez de incentivar uma lista interminável de afazeres, a aplicação promove a definição de prioridades claras, escolha da tarefa que merece sua atenção agora e acompanha o tempo investido em cada entrega.
+
+A inspiração veio da Ferramenta Despejo, um caderno de organização de tarefas da [Flordemim](https://www.flordemim.com.br/). Dele, o Rumo herda a ideia central: despejar tudo o que precisa ser feito numa única lista, organizada em categorias que ajudam a priorizar. Por isso as categorias padrão são Importante, Urgente e Circunstancial. A diferença está no tempo. Em vez de pedir uma estimativa de quanto cada tarefa vai levar, o Rumo traz um cronômetro junto da lista e registra o tempo real investido, porque uma estimativa só é útil quando se baseia em dados reais. Assim, lista e timer ficam no mesmo lugar, sem precisar recorrer ao celular ou a outra ferramenta.
 
 O **Rumo** é perfeito para quem quer:
 
