@@ -7,6 +7,8 @@ import { TaskList } from "./components/TaskList";
 import { SideBar } from "./components/SideBar";
 import { FabButton } from "./components/FabButton";
 import { IconMenu } from "./components/icons";
+import { Footer } from "./components/Footer";
+
 
 function App() {
   const [showSideBar, setShowSideBar] = useState(false);
@@ -209,6 +211,7 @@ function App() {
           categories={categories}
         />
       </aside>
+      <Footer />
     </div>
   );
 }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rumo · organize suas tarefas</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="description" content="Dê rumo ao que precisa ser feito, no seu tempo. Organize tarefas por categoria e acompanhe o tempo de execução de cada uma.">
 
   <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
@@ -27,12 +28,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- ============ MODAL DE CONFIRMAÇÃO (pausar / encerrar) ============ -->
-  <dialog class="confirm-dialog" id="confirm-dialog">
+   <!-- ============ MODAL DE CONFIRMAÇÃO (pausar / encerrar) ============ -->
+  <!--
+   <dialog class="confirm-dialog" id="confirm-dialog">
     <form method="dialog" class="confirm-dialog__content">
       <p class="confirm-dialog__message" id="confirm-dialog-message">
         tem certeza que deseja pausar o contador desta tarefa?
@@ -42,7 +44,7 @@
         <button type="submit" value="confirm" class="btn btn--secondary" id="confirm-dialog-confirm">confirmar</button>
       </div>
     </form>
-  </dialog>
+  </dialog> -->
 
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>

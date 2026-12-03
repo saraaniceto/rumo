@@ -1,11 +1,21 @@
+import { useState } from 'react'
 import './task-form.css'
 
+const MAX_LENGTH = 100
+
 export function TaskForm({ onSubmit, categories }) {
+  const [name, setName] = useState('')
+
+  function handleSubmit(formData) {
+    onSubmit(formData)
+    setName('')
+  }
+
   return (
     <section>
       <h2>Adicionar tarefa</h2>
 
-      <form className="task-form" action={onSubmit}>
+      <form className="task-form" action={handleSubmit}>
         <div className="form-row">
           <label className="form-row__label" htmlFor="task-name">O que precisa ser feito?</label>
           <input
@@ -14,8 +24,12 @@ export function TaskForm({ onSubmit, categories }) {
             name="task-name"
             className="form-row__input"
             placeholder="ex: Responder e-mails pendentes"
+            maxLength={MAX_LENGTH}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             required
           />
+          <small className="form-row__hint">{name.length}/{MAX_LENGTH}</small>
         </div>
 
         <fieldset className="form-row category-picker">

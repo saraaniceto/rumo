@@ -41,6 +41,12 @@ legend.form-row__label {
   border-color: var(--color-tangerine);
 }
 
+.form-row__hint {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: var(--color-walnut-soft);
+}
+
 .category-picker {
   display: flex;
   flex-direction: row;
