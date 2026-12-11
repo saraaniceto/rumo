@@ -92,14 +92,14 @@ export function SideBar({ isOpen, onClose, onSaveCategories, categories }) {
         id="category-form"
         onSubmit={handleSubmit}
         key={JSON.stringify(categories)}
-        >
+      >
         <div className="category-form__item">
           <label className="category-form__color" htmlFor="category-color-1">
             <input
               type="color"
               id="category-color-1"
               name="category-color-1"
-              defaultValue={categories[0].color || "#A08D17"}
+              defaultValue={categories[0]?.color || "#7C93D9"}
             />
           </label>
           <div className="category-form__fields">
@@ -123,7 +123,7 @@ export function SideBar({ isOpen, onClose, onSaveCategories, categories }) {
               type="color"
               id="category-color-2"
               name="category-color-2"
- defaultValue={categories[1]?.color || "#FF6C39"}            />
+              defaultValue={categories[1]?.color || "#FF6C39"} />
           </label>
           <div className="category-form__fields">
             <label className="category-form__label" htmlFor="category-name-2">
