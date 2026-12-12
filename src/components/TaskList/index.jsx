@@ -1,14 +1,7 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import './task-list.css'
 import { TaskItem } from "../TaskItem";
 
-function usePrevious(value) {
-  const ref = useRef();
-  useEffect(() => {
-    ref.current = value;
-  });
-  return ref.current;
-}
 
 export function TaskList({
   tasks,
@@ -41,13 +34,12 @@ export function TaskList({
   const filteredTasks = tasks.filter(t => filters.includes(t.category));
 
   const listHeadingRef = useRef(null);
-  const prevTaskLength = usePrevious(tasks.length);
 
-  useEffect(() => {
-  if (tasks.length < prevTaskLength) {
-    listHeadingRef.current.focus();
+  function handleDeleteTask(id){
+    onDeleteTask(id);
+    listHeadingRef.current.focus(); 
   }
-}, [tasks.length, prevTaskLength]);
+
 
   return (
     <section>
@@ -95,7 +87,7 @@ export function TaskList({
                 onToggleStatus={onToggleStatus}
                 onSelectTask={onSelectTask}
                 onEditTask={onEditTask}
-                onDeleteTask={onDeleteTask}
+                onDeleteTask={handleDeleteTask}
                 categories={categories}
                 showCategoryName={showCategoryName}
                 onToggleCategoryName={toggleCategoryName}

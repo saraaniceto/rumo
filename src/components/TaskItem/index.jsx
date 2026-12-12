@@ -3,32 +3,14 @@
 - Ajustar contraste dos textos secundários com o fundo
 */
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import "./task-item.css";
-
-function usePrevious(value) {
-  const ref = useRef();
-  useEffect(() => {
-    ref.current = value;
-  });
-  return ref.current;
-}
 
 export function TaskItem({ item, isActive, onToggleStatus, onSelectTask, onEditTask, onDeleteTask, categories, showCategoryName, onToggleCategoryName }) {
 
   const [isEditing, setIsEditing] = useState(false)
   const editFieldRef = useRef(null);
   const editButtonRef = useRef(null);
-  const wasEditing = usePrevious(isEditing);
-
-  useEffect(() => {
-    if (!wasEditing && isEditing) {
-      editFieldRef.current.focus()
-    } else if (wasEditing && !isEditing) {
-      editButtonRef.current.focus()
-    };
-  }, [isEditing]);
-
 
   const [description, setDescription] = useState(item.description)
 
@@ -54,6 +36,11 @@ export function TaskItem({ item, isActive, onToggleStatus, onSelectTask, onEditT
       day: "2-digit",
       month: "short",
     }).format(parsedDate);
+  }
+
+  function endEditing(){
+    setIsEditing(false);
+    editButtonRef.current.focus(); 
   }
 
   return (
@@ -94,10 +81,10 @@ export function TaskItem({ item, isActive, onToggleStatus, onSelectTask, onEditT
                   if (event.key === "Enter") {
                     event.preventDefault();
                     onEditTask(item.id, description);
-                    setIsEditing(false);
+                    endEditing();  
                   } else if (event.key === "Escape") {
                     setDescription(item.description);
-                    setIsEditing(false);
+                    endEditing();
                   }
                 }}
                 autoFocus
@@ -111,7 +98,7 @@ export function TaskItem({ item, isActive, onToggleStatus, onSelectTask, onEditT
                 title="Confirmar alteração"
                 onClick={() => {
                   onEditTask(item.id, description);
-                  setIsEditing(false);
+                  endEditing()
                 }}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
