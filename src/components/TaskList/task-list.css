@@ -12,6 +12,11 @@
   margin-bottom: var(--space-4);
 }
 
+.task-list__title {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
 .task-list__title:focus-visible {
   border-radius: var(--radius-lg);
   outline: 2.5px solid var(--color-tangerine);

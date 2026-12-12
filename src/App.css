@@ -104,7 +104,7 @@ textarea:focus-visible {
 
 /* ==========================================================================
    sidebar de categorias (off-canvas)
-   ========================================================================== */
+   ==========================================================================
 
 .overlay {
   position: fixed;
@@ -120,8 +120,7 @@ textarea:focus-visible {
   opacity: 1;
   pointer-events: auto;
 }
-
-
+*/
 
 /* ==========================================================================
    estrutura geral do app
@@ -130,12 +129,14 @@ textarea:focus-visible {
 .app {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: var(--space-8) var(--space-4) var(--space-8);
+  padding: var(--space-4) var(--space-6);
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.app-main{
+.app-main {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -145,11 +146,11 @@ textarea:focus-visible {
 }
 
 .app-forms {
-display:flex;
-flex-direction: column;
-gap: var(--space-6);
-width: 100%;
-min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  min-width: 0;
 }
 
 .section-title {
@@ -159,11 +160,9 @@ min-width: 0;
 }
 
 
-
-
 /* ==========================================================================
    modal de confirmação
-   ========================================================================== */
+   ========================================================================== 
 
 .confirm-dialog {
   border: none;
@@ -196,53 +195,53 @@ min-width: 0;
   justify-content: flex-end;
   gap: var(--space-3);
 }
+*/
+
 
 /* ==========================================================================
-   responsividade — tablet (≥640px)
+    breakpoint: 640px  → uma coluna, com mais espaçamento
    ========================================================================== */
 
 @media (min-width: 640px) {
   .app {
-    padding: var(--space-8) var(--space-6);
+    padding: var(--space-4) var(--space-6);
   }
 
-  .app-header__title {
-    font-size: 3.5rem;
-  }
-
-  .category-picker {
-    gap: var(--space-3);
-  }
-
-  .task-item__item {
-    padding: var(--space-4) var(--space-5);
+  .app-main {
+    gap: var(--space-8);
   }
 }
 
 /* ==========================================================================
-   responsividade — desktop (≥1024px)
-   duas colunas: lista sempre visível ao lado do planejamento
+    breakpoint: 768px  → duas colunas estreitas (--planning-column-width-tablet)
+
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .app {
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .app-main {
+    display: grid;
+    grid-template-columns: var(--planning-column-width-tablet) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .app-forms {
+    flex-direction: column-reverse;
+  }
+}
+
+/* ==========================================================================
+   breakpoint: 1024px → duas colunas completas (--planning-column-width)
    ========================================================================== */
 
 @media (min-width: 1024px) {
   .app-main {
-    grid-template-columns: var(--planning-column-width) 1fr;
-    grid-template-areas:
-      "active list"
-      "form   list";
-  }
-}
-
-/* ==========================================================================
-   telas muito pequenas
-   ========================================================================== */
-
-@media (max-width: 380px) {
-  .timer__time {
-    font-size: 2.25rem;
+    grid-template-columns: var(--planning-column-width) minmax(0, 1fr);
+    gap: var(--space-8);
   }
 
-  .app-header__title {
-    font-size: 2.5rem;
-  }
 }

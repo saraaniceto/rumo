@@ -111,12 +111,12 @@ function App() {
     }
   };
 
-  
+
   const activeTimer = JSON.parse(localStorage.getItem("timer"));
-  const [initialTime, setInitialTime] = useState(() => 
+  const [initialTime, setInitialTime] = useState(() =>
     activeTimer &&
-    activeTimer.isRunning &&
-    Date.now() - activeTimer.lastSeen < 300000
+      activeTimer.isRunning &&
+      Date.now() - activeTimer.lastSeen < 300000
       ? activeTimer.initialTime
       : null
   );
@@ -179,6 +179,7 @@ function App() {
       <Header />
       <main className="app-main">
         <section className="app-forms">
+          <TaskForm onSubmit={addToDo} categories={categories} />
           <ActiveTask
             activeTask={currentActiveTask}
             categories={categories}
@@ -186,7 +187,6 @@ function App() {
             initialTime={initialTime}
             onPlayTimer={handlePlayTimer}
           />
-          <TaskForm onSubmit={addToDo} categories={categories} />
         </section>
         <TaskList
           tasks={tasks}
