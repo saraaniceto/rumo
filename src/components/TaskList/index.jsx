@@ -1,5 +1,7 @@
+import { useState, useRef } from 'react'
 import './task-list.css'
 import { TaskItem } from "../TaskItem";
+
 
 export function TaskList({
   tasks,
@@ -11,7 +13,12 @@ export function TaskList({
   onEditTask,
   onDeleteTask,
   activeTaskId
- }) {
+}) {
+  const [showCategoryName, setShowCategoryName] = useState(false);
+
+  function toggleCategoryName() {
+    setShowCategoryName((prev) => !prev);
+  }
 
   function selectCategory(selectedChip) {
     const selectedCategories = JSON.parse(localStorage.getItem("filters"))
@@ -26,11 +33,24 @@ export function TaskList({
 
   const filteredTasks = tasks.filter(t => filters.includes(t.category));
 
+  const listHeadingRef = useRef(null);
+
+  function handleDeleteTask(id){
+    onDeleteTask(id);
+    listHeadingRef.current.focus(); 
+  }
+
 
   return (
     <section>
       <div className="task-list__header">
-        <h2>Tarefas</h2>
+        <h2
+          className="task-list__title"
+          tabIndex="-1"
+          ref={listHeadingRef}
+        >
+          Tarefas
+        </h2>
         <div className="task-list__filters">
           {categories.map(cat => (
             <label key={cat.id}>
@@ -51,28 +71,30 @@ export function TaskList({
         {filteredTasks.length === 0 ? (
           <div className="task-list__empty">
             <p className="task-list__empty-title">
-              {tasks.length === 0 ? "Nenhuma tarefa cadastrada" : "Nenhuma tarefa corresponde aos filtros"}
+              {tasks.length === 0 ? "Nenhuma tarefa cadastrada." : "Nenhuma tarefa corresponde aos filtros."}
             </p>
             <span className="task-list__empty-hint">
-              {tasks.length === 0 ? "Adicione uma tarefa para começar" : "Altere os filtros para ver suas tarefas"}
+              {tasks.length === 0 ? "Adicione uma tarefa para começar." : "Altere os filtros para ver suas tarefas."}
             </span>
           </div>
         ) : (
           <ul className="task-list">
             {filteredTasks.map(task => (
               <TaskItem
-                  key={task.id}
-                  item={task}
-                  isActive={activeTaskId === task.id}
-                  onToggleStatus={onToggleStatus}
-                  onSelectTask={onSelectTask}
-                  onEditTask={onEditTask}
-                  onDeleteTask={onDeleteTask}
-                  categories={categories}
-                />
+                key={task.id}
+                item={task}
+                isActive={activeTaskId === task.id}
+                onToggleStatus={onToggleStatus}
+                onSelectTask={onSelectTask}
+                onEditTask={onEditTask}
+                onDeleteTask={handleDeleteTask}
+                categories={categories}
+                showCategoryName={showCategoryName}
+                onToggleCategoryName={toggleCategoryName}
+              />
             ))}
           </ul>
-       )}
+        )}
       </div>
 
     </section>

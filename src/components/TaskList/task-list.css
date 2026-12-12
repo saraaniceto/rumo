@@ -1,6 +1,7 @@
 .task-list {
   display: flex;
   flex-direction: column;
+  width: 100%;
   gap: var(--space-3);
 }
 
@@ -9,6 +10,17 @@
   flex-direction: column;
   gap: var(--space-1);
   margin-bottom: var(--space-4);
+}
+
+.task-list__title {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
+.task-list__title:focus-visible {
+  border-radius: var(--radius-lg);
+  outline: 2.5px solid var(--color-tangerine);
+  outline-offset: 2px;
 }
 
 .task-list__filters {
@@ -70,4 +82,35 @@
 /* Efeito tátil de clique */
 .task-list__filter:active {
   transform: scale(0.97);
+}
+
+/* Conteúdo do chip: bolinha da cor da categoria + nome */
+.task-list__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-walnut-soft);
+}
+
+.task-list__category {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.task-list__category::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--category-color, var(--color-tangerine));
+}
+
+.task-list__empty {
+  text-align: center;
+  color: var(--color-walnut-soft);
+  padding: var(--space-7) var(--space-4);
+  border: 1.5px dashed var(--color-lavender-line);
+  border-radius: var(--radius-lg);
 }
