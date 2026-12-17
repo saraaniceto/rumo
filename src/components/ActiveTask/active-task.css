@@ -32,59 +32,11 @@
 .active-task__name {
   font-size: 1.375rem;
   color: var(--color-floral-white);
+  overflow-wrap: anywhere;
 }
 
-.active-task__description {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.active-task__description-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(255, 252, 243, 0.6);
-}
-
-.active-task__description-field {
-  width: 100%;
-  resize: vertical;
-  background-color: rgba(255, 252, 243, 0.06);
-  border: 1.5px solid rgba(255, 252, 243, 0.15);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
+.active-task__hint {
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--color-floral-white);
-}
-
-.active-task__description-field::placeholder {
-  color: rgba(255, 252, 243, 0.4);
-}
-
-.active-task__description-field:focus-visible {
-  outline: none;
-  border-color: var(--color-tangerine);
-}
-
-.active-task__actions {
-  display: flex;
-  gap: var(--space-3);
-}
-
-.active-task__actions .btn--ghost {
-  border-color: rgba(255, 252, 243, 0.25);
-  color: var(--color-floral-white);
-}
-
-.active-task__actions .btn--ghost:hover {
-  border-color: var(--color-floral-white);
-}
-
-.active-task__actions .btn--danger {
-  color: #FF8F72;
-}
-
-.active-task__actions .btn--danger:hover {
-  border-color: #FF8F72;
-  background-color: rgba(255, 108, 57, 0.12);
 }
