@@ -1,11 +1,18 @@
 .app-header {
   text-align: center;
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-5);
   padding-top: var(--space-4);
 }
 
 .app-header__logo {
   display: inline-block;
-  width: 200px;
+  width: 50vw;
+  max-width: 200px;
   height: auto;
+}
+
+@media (min-width: 768px) {
+  .app-header {
+    margin-bottom: var(--space-7);
+  }
 }

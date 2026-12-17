@@ -77,59 +77,13 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   menu hambúrguer
-   ========================================================================== */
-
-.menu-toggle {
-  position: fixed;
-  top: var(--space-4);
-  left: var(--space-4);
-  z-index: 40;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-floral-white);
-  border: 1.5px solid var(--color-lavender-line);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-soft);
-  color: var(--color-dark-walnut);
-  transition: background-color var(--transition-fast);
-}
-
-.menu-toggle:hover {
-  background-color: var(--color-lavender-soft);
-}
-
-/* ==========================================================================
-   sidebar de categorias (off-canvas)
-   ==========================================================================
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(61, 25, 0, 0.35);
-  z-index: 45;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--transition-medium);
-}
-
-.overlay:not([hidden]) {
-  opacity: 1;
-  pointer-events: auto;
-}
-*/
-
-/* ==========================================================================
    estrutura geral do app
    ========================================================================== */
 
 .app {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -218,10 +172,6 @@ textarea:focus-visible {
    ========================================================================== */
 
 @media (min-width: 768px) {
-  .app {
-    padding: var(--space-4) var(--space-6);
-  }
-
   .app-main {
     display: grid;
     grid-template-columns: var(--planning-column-width-tablet) minmax(0, 1fr);
