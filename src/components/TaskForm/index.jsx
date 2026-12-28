@@ -23,7 +23,7 @@ export function TaskForm({ onSubmit, categories }) {
             id="task-name"
             name="task-name"
             className="form-row__input"
-            placeholder="ex: Responder e-mails pendentes"
+            placeholder="ex: Responder e-mails"
             maxLength={MAX_LENGTH}
             value={name}
             onChange={(e) => setName(e.target.value)}

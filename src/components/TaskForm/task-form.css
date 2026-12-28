@@ -1,5 +1,5 @@
 .task-form-section {
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   border: 1px solid var(--color-lavender-line);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
@@ -93,10 +93,11 @@ legend.form-row__label {
   background-color: var(--color-floral-white);
   cursor: pointer;
   user-select: none;
-  transition: border-color var(--transition-fast),
-              background-color var(--transition-fast),
-              color var(--transition-fast),
-              transform var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 /* Hover no chip não selecionado */
@@ -130,18 +131,34 @@ legend.form-row__label {
 .category-picker__option:has(input:checked),
 .category-picker > input[type="radio"]:checked + .category-picker__option {
   border-color: var(--category-color, var(--color-tangerine));
-  background-color: color-mix(in srgb, var(--category-color, var(--color-tangerine)) 16%, white);
+  background-color: color-mix(
+    in srgb,
+    var(--category-color, var(--color-tangerine)) 16%,
+    white
+  );
   font-weight: 600;
 }
 
 .category-picker__option:has(input:checked):hover {
-  background-color: color-mix(in srgb, var(--category-color, var(--color-tangerine)) 22%, white);
+  background-color: color-mix(
+    in srgb,
+    var(--category-color, var(--color-tangerine)) 22%,
+    white
+  );
 }
 
 .category-picker__option:has(input:checked) .category-picker__swatch {
   transform: scale(1.15);
 }
 
-.task-form__submit {
-  align-self: flex-start;
+@media (min-width: 640px) {
+  .task-form__submit {
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 768px) {
+  .task-form__submit {
+    align-self: stretch;
+  }
 }
