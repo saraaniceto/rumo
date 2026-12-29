@@ -5,7 +5,7 @@
 import { useState, useRef } from "react";
 import "./task-item.css";
 
-const MAX_LENGTH = 100
+const MAX_LENGTH = 100;
 
 export function TaskItem({
   item,
@@ -19,7 +19,6 @@ export function TaskItem({
   onToggleCategoryName,
 }) {
   const [isEditing, setIsEditing] = useState(false);
-  const editFieldRef = useRef(null);
   const editButtonRef = useRef(null);
 
   const [description, setDescription] = useState(item.description);
@@ -72,7 +71,13 @@ export function TaskItem({
 
         <div className="task-item__main">
           {isEditing ? (
-            <div className="task-item__edit">
+            <form
+              className="task-item__edit"
+              action={() => {
+                onEditTask(item.id, description);
+                endEditing();
+              }}
+            >
               <input
                 aria-label="Nome da tarefa"
                 type="text"
@@ -83,31 +88,23 @@ export function TaskItem({
                 maxLength={MAX_LENGTH}
                 onChange={(event) => setDescription(event.target.value)}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    onEditTask(item.id, description);
-                    endEditing();
-                  } else if (event.key === "Escape") {
+                  if (event.key === "Escape") {
                     setDescription(item.description);
                     endEditing();
                   }
                 }}
                 autoFocus
                 required
-                ref={editFieldRef}
               />
-              <small className="task-item__edit-hint">{description.length}/{MAX_LENGTH}</small>
+              <small className="task-item__edit-hint">
+                {description.length}/{MAX_LENGTH}
+              </small>
               <button
-                type="button"
+                type="submit"
                 className="btn btn--secondary task-item__edit-btn"
                 aria-label="Confirmar alteração"
                 title="Confirmar alteração"
-                onClick={() => {
-                  onEditTask(item.id, description);
-                  endEditing();
-                }}
               >
-                
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -121,9 +118,33 @@ export function TaskItem({
                 >
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                
               </button>
-            </div>
+              <button
+                type="button"
+                className="btn btn--ghost task-item__edit-btn"
+                aria-label="Cancelar alteração"
+                title="Cancelar alteração"
+                onClick={() => {
+                  setDescription(item.description);
+                  endEditing();
+                }}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                </svg>
+              </button>
+            </form>
           ) : (
             <button
               type="button"
